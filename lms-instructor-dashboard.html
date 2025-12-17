@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Instructor Dashboard — LMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#0b5ed7;
+      --accent-2:#063a6b;
+      --success:#2ecc71;
+      --warn:#f59e0b;
+      --text:#0f1724;
+      --glass: rgba(11,94,215,0.06);
+      --shadow-sm: 0 2px 8px rgba(3,12,30,0.06);
+      --shadow-md: 0 10px 30px rgba(3,12,30,0.08);
+    }
+
+    [data-theme="dark"]{
+      --bg:#071028;
+      --card:#0b1220;
+      --muted:#9aa7b2;
+      --accent:#3ea0ff;
+      --accent-2:#07263f;
+      --success:#2ecc71;
+      --text:#e6f0fb;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      background:var(--bg);
+      color:var(--text);
+    }
+
+    .layout{
+      display:flex;
+      min-height:100vh;
+    }
+
+    .sidebar{
+      width:260px;
+      background:var(--card);
+      border-right:1px solid rgba(15,23,36,0.08);
+      padding:2rem 1.5rem;
+      overflow-y:auto;
+      position:fixed;
+      height:100vh;
+      left:0;
+      top:0;
+    }
+
+    .main-content{
+      margin-left:260px;
+      flex:1;
+      padding:2rem;
+    }
+
+    .logo{
+      font-size:1.2rem;
+      font-weight:700;
+      color:var(--accent-2);
+      margin-bottom:2rem;
+      display:flex;
+      align-items:center;
+      gap:.5rem;
+    }
+
+    .nav-list{
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+
+    .nav-item{
+      margin-bottom:.5rem;
+    }
+
+    .nav-link{
+      display:flex;
+      align-items:center;
+      gap:.75rem;
+      padding:.75rem;
+      color:var(--muted);
+      text-decoration:none;
+      border-radius:8px;
+      transition:all .2s;
+      font-size:.95rem;
+      width:100%;
+      border:none;
+      background:none;
+      cursor:pointer;
+      text-align:left;
+      font-family:inherit;
+    }
+
+    .nav-link:hover,.nav-link.active{
+      background:var(--glass);
+      color:var(--accent);
+    }
+
+    .nav-link i{
+      width:20px;
+      text-align:center;
+    }
+
+    .theme-toggle,.user-menu{
+      width:100%;
+      display:flex;
+      align-items:center;
+      gap:.75rem;
+      padding:.75rem;
+      border:none;
+      background:var(--glass);
+      border-radius:8px;
+      cursor:pointer;
+      color:var(--text);
+      font-family:inherit;
+      margin-top:2rem;
+      font-size:.95rem;
+    }
+
+    .theme-toggle:hover,.user-menu:hover{
+      background:rgba(11,94,215,0.12);
+    }
+
+    .header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:2rem;
+    }
+
+    .header h1{
+      margin:0;
+      font-size:2rem;
+    }
+
+    .header-actions{
+      display:flex;
+      gap:1rem;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:.5rem;
+      padding:.75rem 1.5rem;
+      border:0;
+      border-radius:8px;
+      font-size:.95rem;
+      cursor:pointer;
+      font-weight:600;
+      transition:all .2s;
+      font-family:inherit;
+    }
+
+    .btn-primary{
+      background:var(--accent);
+      color:#fff;
+      box-shadow:0 4px 12px rgba(11,94,215,0.25);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-2px);
+      box-shadow:0 6px 18px rgba(11,94,215,0.35);
+    }
+
+    .btn-secondary{
+      background:var(--glass);
+      color:var(--accent);
+      border:1px solid rgba(11,94,215,0.2);
+    }
+
+    .btn-secondary:hover{
+      background:rgba(11,94,215,0.1);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:1.5rem;
+      margin-bottom:2rem;
+    }
+
+    .stat-card{
+      background:var(--card);
+      padding:1.5rem;
+      border-radius:12px;
+      box-shadow:var(--shadow-sm);
+      border:1px solid rgba(15,23,36,0.06);
+    }
+
+    .stat-label{
+      color:var(--muted);
+      font-size:.9rem;
+      margin-bottom:.5rem;
+      text-transform:uppercase;
+      letter-spacing:.5px;
+    }
+
+    .stat-value{
+      font-size:2rem;
+      font-weight:700;
+      color:var(--accent);
+    }
+
+    .stat-icon{
+      font-size:2.5rem;
+      color:var(--accent);
+      margin-bottom:.5rem;
+      opacity:.7;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      box-shadow:var(--shadow-sm);
+      border:1px solid rgba(15,23,36,0.06);
+      overflow:hidden;
+      margin-bottom:1.5rem;
+    }
+
+    .card-header{
+      padding:1.5rem;
+      border-bottom:1px solid rgba(15,23,36,0.06);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .card-title{
+      font-size:1.2rem;
+      font-weight:600;
+      margin:0;
+    }
+
+    .card-content{
+      padding:1.5rem;
+    }
+
+    .course-list{
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+
+    .course-item{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:1rem;
+      border-bottom:1px solid rgba(15,23,36,0.06);
+      transition:all .2s;
+    }
+
+    .course-item:hover{
+      background:var(--glass);
+    }
+
+    .course-item:last-child{
+      border-bottom:none;
+    }
+
+    .course-info{
+      flex:1;
+    }
+
+    .course-name{
+      font-weight:600;
+      margin:0 0 .25rem;
+      font-size:1rem;
+    }
+
+    .course-details{
+      color:var(--muted);
+      font-size:.85rem;
+      margin:0;
+    }
+
+    .course-actions{
+      display:flex;
+      gap:.5rem;
+    }
+
+    .course-actions button{
+      padding:.5rem .75rem;
+      border:1px solid rgba(11,94,215,0.2);
+      background:var(--glass);
+      color:var(--accent);
+      border-radius:6px;
+      cursor:pointer;
+      font-size:.8rem;
+      font-weight:600;
+      transition:all .2s;
+      font-family:inherit;
+    }
+
+    .course-actions button:hover{
+      background:rgba(11,94,215,0.15);
+    }
+
+    .modal{
+      display:none;
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      bottom:0;
+      background:rgba(0,0,0,0.5);
+      z-index:1000;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .modal.show{
+      display:flex;
+    }
+
+    .modal-content{
+      background:var(--card);
+      border-radius:12px;
+      padding:2rem;
+      max-width:500px;
+      width:90%;
+      max-height:80vh;
+      overflow-y:auto;
+      box-shadow:var(--shadow-md);
+    }
+
+    .modal-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:1.5rem;
+    }
+
+    .modal-header h2{
+      margin:0;
+      font-size:1.5rem;
+    }
+
+    .modal-close{
+      background:none;
+      border:none;
+      font-size:1.5rem;
+      cursor:pointer;
+      color:var(--muted);
+    }
+
+    .form-group{
+      margin-bottom:1rem;
+    }
+
+    .form-group label{
+      display:block;
+      margin-bottom:.5rem;
+      font-weight:600;
+      font-size:.95rem;
+    }
+
+    .form-group input,.form-group textarea{
+      width:100%;
+      padding:.75rem;
+      border:1px solid rgba(15,23,36,0.08);
+      border-radius:8px;
+      background:transparent;
+      color:var(--text);
+      font-size:1rem;
+      font-family:inherit;
+      transition:all .2s;
+    }
+
+    .form-group input:focus,.form-group textarea:focus{
+      outline:none;
+      border-color:var(--accent);
+      box-shadow:0 0 0 3px var(--glass);
+    }
+
+    @media (max-width:980px){
+      .sidebar{
+        width:200px;
+        padding:1.5rem 1rem;
+      }
+
+      .main-content{
+        margin-left:200px;
+        padding:1.5rem;
+      }
+
+      .header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:1rem;
+      }
+
+      .header-actions{
+        width:100%;
+        flex-wrap:wrap;
+      }
+
+      .btn{
+        font-size:.9rem;
+        padding:.6rem 1.2rem;
+      }
+    }
+
+    @media (max-width:640px){
+      .sidebar{
+        width:70px;
+        padding:1rem;
+      }
+
+      .main-content{
+        margin-left:70px;
+        padding:1rem;
+      }
+
+      .logo i{
+        font-size:1.5rem;
+      }
+
+      .nav-link span{
+        display:none;
+      }
+
+      .header h1{
+        font-size:1.5rem;
+      }
+
+      .grid{
+        grid-template-columns:1fr;
+      }
+
+      .course-item{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:.5rem;
+      }
+
+      .course-actions{
+        width:100%;
+      }
+
+      .course-actions button{
+        flex:1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo">
+        <i class="fas fa-chalkboard-user"></i>
+        <span style="display:none;margin-left:.5rem;">Instructor</span>
+      </div>
+
+      <nav>
+        <ul class="nav-list">
+          <li class="nav-item">
+            <button class="nav-link active" onclick="navigateTo('dashboard')">
+              <i class="fas fa-chart-line"></i>
+              <span>Dashboard</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" onclick="navigateTo('courses')">
+              <i class="fas fa-book"></i>
+              <span>Courses</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" onclick="navigateTo('assignments')">
+              <i class="fas fa-tasks"></i>
+              <span>Assignments</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" onclick="navigateTo('grades')">
+              <i class="fas fa-star"></i>
+              <span>Grades</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" onclick="navigateTo('students')">
+              <i class="fas fa-users"></i>
+              <span>Students</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" onclick="navigateTo('discussions')">
+              <i class="fas fa-comments"></i>
+              <span>Messages</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-moon"></i>
+        <span>Theme</span>
+      </button>
+
+      <button class="user-menu" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </button>
+    </aside>
+
+    <main class="main-content">
+      <div class="header">
+        <div>
+          <h1>Welcome Back, Dr. Williams</h1>
+          <p style="color:var(--muted);margin:0;">Manage your courses and track student progress</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-primary" onclick="showModal('createCourse')">
+            <i class="fas fa-plus"></i> New Course
+          </button>
+          <button class="btn btn-secondary">
+            <i class="fas fa-bell"></i> <span id="notifCount">3</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="grid">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-book-open"></i></div>
+          <div class="stat-label">Active Courses</div>
+          <div class="stat-value">4</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+          <div class="stat-label">Total Students</div>
+          <div class="stat-value">156</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-tasks"></i></div>
+          <div class="stat-label">Pending Assignments</div>
+          <div class="stat-value">12</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-hourglass-half"></i></div>
+          <div class="stat-label">To Grade</div>
+          <div class="stat-value">28</div>
+        </div>
+      </div>
+
+      <!-- Active Courses Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">My Courses</h2>
+          <button class="btn btn-primary" style="margin:0;" onclick="showModal('createCourse')">
+            <i class="fas fa-plus"></i> Add Course
+          </button>
+        </div>
+        <div class="card-content">
+          <ul class="course-list" id="courseList">
+            <li class="course-item">
+              <div class="course-info">
+                <p class="course-name">Advanced Web Development</p>
+                <p class="course-details">CS-401 • 45 Students • Spring 2024</p>
+              </div>
+              <div class="course-actions">
+                <button onclick="manageCourse(1)">Manage</button>
+                <button onclick="viewCourseContent(1)">Content</button>
+              </div>
+            </li>
+            <li class="course-item">
+              <div class="course-info">
+                <p class="course-name">Data Structures & Algorithms</p>
+                <p class="course-details">CS-301 • 52 Students • Spring 2024</p>
+              </div>
+              <div class="course-actions">
+                <button onclick="manageCourse(2)">Manage</button>
+                <button onclick="viewCourseContent(2)">Content</button>
+              </div>
+            </li>
+            <li class="course-item">
+              <div class="course-info">
+                <p class="course-name">Database Management Systems</p>
+                <p class="course-details">CS-307 • 38 Students • Spring 2024</p>
+              </div>
+              <div class="course-actions">
+                <button onclick="manageCourse(3)">Manage</button>
+                <button onclick="viewCourseContent(3)">Content</button>
+              </div>
+            </li>
+            <li class="course-item">
+              <div class="course-info">
+                <p class="course-name">Software Engineering Principles</p>
+                <p class="course-details">CS-421 • 41 Students • Spring 2024</p>
+              </div>
+              <div class="course-actions">
+                <button onclick="manageCourse(4)">Manage</button>
+                <button onclick="viewCourseContent(4)">Content</button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Recent Activity</h2>
+        </div>
+        <div class="card-content">
+          <div style="padding:1rem;border-bottom:1px solid rgba(15,23,36,0.06);display:flex;gap:1rem;align-items:flex-start;">
+            <div style="color:var(--success);font-size:1.3rem;"><i class="fas fa-check-circle"></i></div>
+            <div>
+              <p style="margin:0;font-weight:600;">Assignment Submissions Graded</p>
+              <p style="color:var(--muted);margin:.25rem 0 0;font-size:.9rem;">12 submissions from CS-401 Web Development</p>
+              <p style="color:var(--muted);margin:.25rem 0 0;font-size:.85rem;">2 hours ago</p>
+            </div>
+          </div>
+          <div style="padding:1rem;border-bottom:1px solid rgba(15,23,36,0.06);display:flex;gap:1rem;align-items:flex-start;">
+            <div style="color:var(--accent);font-size:1.3rem;"><i class="fas fa-file-upload"></i></div>
+            <div>
+              <p style="margin:0;font-weight:600;">New Course Materials Uploaded</p>
+              <p style="color:var(--muted);margin:.25rem 0 0;font-size:.9rem;">5 lecture files added to CS-301 Data Structures</p>
+              <p style="color:var(--muted);margin:.25rem 0 0;font-size:.85rem;">4 hours ago</p>
+            </div>
+          </div>
+          <div style="padding:1rem;display:flex;gap:1rem;align-items:flex-start;">
+            <div style="color:var(--warn);font-size:1.3rem;"><i class="fas fa-exclamation-circle"></i></div>
+            <div>
+              <p style="margin:0;font-weight:600;">Student Question in Discussion Forum</p>
+              <p style="color:var(--muted);margin:.25rem 0 0;font-size:.9rem;">3 students need responses in CS-307 Database Systems</p>
+              <p style="color:var(--muted);margin:.25rem 0 0;font-size:.85rem;">6 hours ago</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create Course Modal -->
+  <div class="modal" id="createCourseModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Create New Course</h2>
+        <button class="modal-close" onclick="closeModal('createCourse')">&times;</button>
+      </div>
+      <form onsubmit="handleCreateCourse(event)">
+        <div class="form-group">
+          <label for="courseName">Course Name</label>
+          <input type="text" id="courseName" placeholder="e.g., Web Development 101" required>
+        </div>
+        <div class="form-group">
+          <label for="courseCode">Course Code</label>
+          <input type="text" id="courseCode" placeholder="e.g., CS-401" required>
+        </div>
+        <div class="form-group">
+          <label for="courseDescription">Description</label>
+          <textarea id="courseDescription" placeholder="Brief course description" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="semester">Semester</label>
+          <input type="text" id="semester" placeholder="e.g., Spring 2024" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Create Course</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+
+    function setTheme(theme) {
+      if (theme === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+        localStorage.theme = 'dark';
+      } else {
+        root.removeAttribute('data-theme');
+        localStorage.theme = 'light';
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = root.hasAttribute('data-theme');
+      setTheme(isDark ? 'light' : 'dark');
+    }
+
+    if (localStorage.theme === 'dark') {
+      setTheme('dark');
+    }
+
+    function checkAuth() {
+      if (!localStorage.getItem('instructorLoggedIn')) {
+        window.location.href = 'lms-instructor-login.html';
+        return false;
+      }
+      return true;
+    }
+
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        localStorage.removeItem('instructorLoggedIn');
+        localStorage.removeItem('instructorName');
+        localStorage.removeItem('instructorEmail');
+        window.location.href = 'index.html';
+      }
+    }
+
+    function showModal(type) {
+      if (type === 'createCourse') {
+        document.getElementById('createCourseModal').classList.add('show');
+      }
+    }
+
+    function closeModal(type) {
+      if (type === 'createCourse') {
+        document.getElementById('createCourseModal').classList.remove('show');
+      }
+    }
+
+    function handleCreateCourse(e) {
+      e.preventDefault();
+      const name = document.getElementById('courseName').value;
+      const code = document.getElementById('courseCode').value;
+      alert(`Course "${name}" (${code}) created successfully!`);
+      closeModal('createCourse');
+      document.querySelector('form').reset();
+    }
+
+    function manageCourse(courseId) {
+      alert(`Managing Course ${courseId}. This would open the course management page.`);
+    }
+
+    function viewCourseContent(courseId) {
+      alert(`Viewing content for Course ${courseId}. This would open the course content editor.`);
+    }
+
+    function navigateTo(section) {
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+      event.target.closest('.nav-link').classList.add('active');
+
+      switch(section) {
+        case 'courses':
+          alert('Navigating to Courses section');
+          break;
+        case 'assignments':
+          alert('Navigating to Assignments section');
+          break;
+        case 'grades':
+          alert('Navigating to Grades section');
+          break;
+        case 'students':
+          alert('Navigating to Students section');
+          break;
+        case 'discussions':
+          alert('Navigating to Messages/Discussions section');
+          break;
+      }
+    }
+
+    if (!checkAuth()) {
+      throw new Error('Not authenticated');
+    }
+  </script>
+</body>
+</html>

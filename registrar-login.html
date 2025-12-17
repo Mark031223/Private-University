@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Registrar Login — Private University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#0b5ed7;
+      --accent-2:#063a6b;
+      --success:#2ecc71;
+      --warn:#f59e0b;
+      --text:#0f1724;
+      --glass: rgba(11,94,215,0.06);
+    }
+
+    [data-theme="dark"]{
+      --bg:#071028;
+      --card:#0b1220;
+      --muted:#9aa7b2;
+      --accent:#3ea0ff;
+      --accent-2:#07263f;
+      --text:#e6f0fb;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      line-height:1.45;
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+      padding:1rem;
+    }
+
+    .login-container{
+      width:100%;
+      max-width:420px;
+    }
+
+    .login-card{
+      background:var(--card);
+      padding:2rem;
+      border-radius:12px;
+      box-shadow:0 10px 40px rgba(3,12,30,0.08);
+    }
+
+    .login-header{
+      text-align:center;
+      margin-bottom:2rem;
+    }
+
+    .login-header .logo{
+      font-size:1.5rem;
+      font-weight:700;
+      color:var(--accent-2);
+      margin-bottom:.5rem;
+      text-decoration:none;
+    }
+
+    .login-header h1{
+      font-size:1.8rem;
+      margin:0 0 .5rem;
+      color:var(--text);
+    }
+
+    .login-header .badge{
+      display:inline-block;
+      background:rgba(11,94,215,0.1);
+      color:var(--accent);
+      padding:.25rem .75rem;
+      border-radius:999px;
+      font-size:.75rem;
+      font-weight:600;
+      margin-top:.5rem;
+    }
+
+    .login-header p{
+      color:var(--muted);
+      margin:0;
+      font-size:.95rem;
+    }
+
+    .form-group{
+      margin-bottom:1.2rem;
+    }
+
+    .form-group label{
+      display:block;
+      margin-bottom:.5rem;
+      font-weight:600;
+      font-size:.95rem;
+      color:var(--text);
+    }
+
+    .form-group input{
+      width:100%;
+      padding:.75rem;
+      border:1px solid rgba(15,23,36,0.08);
+      border-radius:8px;
+      background:transparent;
+      color:var(--text);
+      font-size:1rem;
+      font-family:inherit;
+      transition:all .2s;
+    }
+
+    .form-group input:focus{
+      outline:none;
+      border-color:var(--accent);
+      box-shadow:0 0 0 3px var(--glass);
+    }
+
+    .form-group input::placeholder{
+      color:var(--muted);
+    }
+
+    .btn{
+      border:0;
+      padding:.75rem 1rem;
+      border-radius:8px;
+      font-size:1rem;
+      cursor:pointer;
+      font-weight:600;
+      transition:all .2s;
+      font-family:inherit;
+    }
+
+    .btn-login{
+      width:100%;
+      background:var(--accent);
+      color:#fff;
+      box-shadow:0 6px 18px rgba(11,94,215,0.2);
+    }
+
+    .btn-login:hover{
+      transform:translateY(-2px);
+      box-shadow:0 8px 24px rgba(11,94,215,0.3);
+    }
+
+    .error-message{
+      background:rgba(244,67,54,0.1);
+      border:1px solid rgba(244,67,54,0.3);
+      color:#d32f2f;
+      padding:.75rem;
+      border-radius:8px;
+      margin-bottom:1rem;
+      display:none;
+      font-size:.9rem;
+    }
+
+    .error-message.show{
+      display:block;
+      animation:slideDown .3s ease;
+    }
+
+    @keyframes slideDown{
+      from{
+        opacity:0;
+        transform:translateY(-10px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .theme-toggle{
+      position:fixed;
+      top:1.5rem;
+      right:1.5rem;
+      background:var(--card);
+      border:1px solid rgba(15,23,36,0.08);
+      border-radius:8px;
+      width:40px;
+      height:40px;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.1rem;
+      color:var(--text);
+      transition:all .2s;
+    }
+
+    .theme-toggle:hover{
+      background:var(--glass);
+      border-color:var(--accent);
+    }
+
+    .credentials-box{
+      background:rgba(46,204,113,0.05);
+      border:1px solid rgba(46,204,113,0.2);
+      padding:1rem;
+      border-radius:8px;
+      margin-bottom:1.5rem;
+    }
+
+    .credentials-box h4{
+      margin-top:0;
+      color:var(--success);
+      font-size:.9rem;
+    }
+
+    .credentials-box p{
+      margin:.25rem 0;
+      font-size:.85rem;
+    }
+
+    .credentials-box code{
+      background:var(--glass);
+      padding:.2rem .4rem;
+      border-radius:4px;
+      font-family:monospace;
+      color:var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+    <i class="fa fa-moon"></i>
+  </button>
+
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <h1>Registrar Portal</h1>
+        <span class="badge"><i class="fas fa-shield-alt"></i> Admin Access</span>
+       
+      </div>
+
+      <div class="error-message" id="errorMessage"></div>
+
+      <div class="credentials-box">
+        <h4><i class="fas fa-info-circle"></i> Demo Credentials</h4>
+        <p><strong>Username:</strong> <code>registrar</code></p>
+        <p><strong>Password:</strong> <code>registrar123</code></p>
+      </div>
+
+      <form id="registrarLoginForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input 
+            type="text" 
+            id="username" 
+            name="username" 
+            placeholder="Enter registrar username" 
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            placeholder="Enter your password" 
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn btn-login">
+          Sign In as Registrar
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+
+    function setTheme(theme) {
+      if (theme === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+        localStorage.theme = 'dark';
+        themeToggle.innerHTML = '<i class="fa fa-sun"></i>';
+      } else {
+        root.removeAttribute('data-theme');
+        localStorage.theme = 'light';
+        themeToggle.innerHTML = '<i class="fa fa-moon"></i>';
+      }
+    }
+
+    themeToggle.addEventListener('click', () => {
+      setTheme(root.hasAttribute('data-theme') ? 'light' : 'dark');
+    });
+
+    if (localStorage.theme === 'dark') {
+      setTheme('dark');
+    }
+
+    // Registrar login
+    const form = document.getElementById('registrarLoginForm');
+    const errorMessage = document.getElementById('errorMessage');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const btn = form.querySelector('.btn-login');
+
+      if (!username || !password) {
+        errorMessage.textContent = 'Please enter both username and password';
+        errorMessage.classList.add('show');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span style="display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,0.3);border-top:2px solid #fff;border-radius:50%;animation:spin 0.8s linear infinite;margin-right:0.5rem;"></span>Signing in...';
+
+      try {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+
+        // Demo credentials
+        if (username === 'registrar' && password === 'registrar123') {
+          // Store registrar session
+          localStorage.setItem('registrarLoggedIn', 'true');
+          localStorage.setItem('registrarName', 'Dr. Administration');
+          
+          // Redirect to registrar dashboard
+          window.location.href = 'registrar-dashboard.html';
+        } else {
+          errorMessage.textContent = 'Invalid credentials. Use: registrar / registrar123';
+          errorMessage.classList.add('show');
+          btn.disabled = false;
+          btn.innerHTML = 'Sign In as Registrar';
+        }
+      } catch (error) {
+        errorMessage.textContent = 'An error occurred. Please try again.';
+        errorMessage.classList.add('show');
+        btn.disabled = false;
+        btn.innerHTML = 'Sign In as Registrar';
+      }
+    });
+  </script>
+</body>
+</html>

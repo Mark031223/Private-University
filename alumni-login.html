@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Alumni Registration & Login — Alumni Tracking System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#0b5ed7;
+      --accent-2:#063a6b;
+      --success:#2ecc71;
+      --text:#0f1724;
+      --glass: rgba(11,94,215,0.06);
+    }
+
+    [data-theme="dark"]{
+      --bg:#071028;
+      --card:#0b1220;
+      --muted:#9aa7b2;
+      --accent:#3ea0ff;
+      --accent-2:#07263f;
+      --text:#e6f0fb;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      background:var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      padding:1rem;
+      padding-top:4rem;
+    }
+
+    .page-wrapper{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:calc(100vh - 5rem);
+    }
+
+    .container{
+      width:100%;
+      max-width:500px;
+      margin:0 auto;
+    }
+
+    .section{
+      background:var(--card);
+      padding:2.5rem;
+      border-radius:12px;
+      box-shadow:0 10px 40px rgba(3,12,30,0.08);
+      margin-bottom:2rem;
+    }
+
+    .section h2{
+      font-size:1.6rem;
+      margin-top:0;
+      margin-bottom:1.5rem;
+      display:flex;
+      align-items:center;
+      gap:.5rem;
+    }
+
+    .form-group{
+      margin-bottom:1.2rem;
+    }
+
+    .form-group label{
+      display:block;
+      margin-bottom:.5rem;
+      font-weight:600;
+      font-size:.95rem;
+    }
+
+    .form-group input,.form-group select{
+      width:100%;
+      padding:.75rem;
+      border:1px solid rgba(15,23,36,0.08);
+      border-radius:8px;
+      background:var(--card);
+      color:var(--text);
+      font-size:1rem;
+      font-family:inherit;
+      transition:all .2s;
+    }
+
+    [data-theme="dark"] .form-group input,
+    [data-theme="dark"] .form-group select{
+      border-color:rgba(255,255,255,0.1);
+    }
+
+    .form-group input:focus,.form-group select:focus{
+      outline:none;
+      border-color:var(--accent);
+      box-shadow:0 0 0 3px var(--glass);
+    }
+
+    .form-group small{
+      display:block;
+      color:var(--muted);
+      margin-top:.25rem;
+      font-size:.85rem;
+    }
+
+    .btn{
+      width:100%;
+      padding:.75rem 1.5rem;
+      border:0;
+      border-radius:8px;
+      font-size:1rem;
+      cursor:pointer;
+      font-weight:600;
+      transition:all .2s;
+      font-family:inherit;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:.5rem;
+    }
+
+    .btn-primary{
+      background:var(--accent);
+      color:#fff;
+      box-shadow:0 6px 18px rgba(11,94,215,0.2);
+    }
+
+    .btn-primary:hover:not(:disabled){
+      transform:translateY(-2px);
+      box-shadow:0 8px 24px rgba(11,94,215,0.3);
+    }
+
+    .btn-primary:disabled{
+      opacity:.6;
+      cursor:not-allowed;
+    }
+
+    .btn-secondary{
+      background:transparent;
+      border:2px solid var(--accent);
+      color:var(--accent);
+    }
+
+    .btn-secondary:hover{
+      background:var(--accent);
+      color:#fff;
+    }
+
+    .error-message,.success-message{
+      padding:.75rem;
+      border-radius:8px;
+      margin-bottom:1rem;
+      display:none;
+      font-size:.9rem;
+    }
+
+    .error-message{
+      background:rgba(244,67,54,0.1);
+      border:1px solid rgba(244,67,54,0.3);
+      color:#d32f2f;
+    }
+
+    [data-theme="dark"] .error-message{
+      color:#ef5350;
+    }
+
+    .error-message.show{
+      display:block;
+    }
+
+    .success-message{
+      background:rgba(46,204,113,0.1);
+      border:1px solid rgba(46,204,113,0.3);
+      color:var(--success);
+    }
+
+    .success-message.show{
+      display:block;
+    }
+
+    .form-two-cols{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:1rem;
+    }
+
+    .info-card{
+      background:rgba(46,204,113,0.05);
+      border:1px solid rgba(46,204,113,0.2);
+      padding:1rem;
+      border-radius:8px;
+      margin-bottom:1.5rem;
+    }
+
+    .info-card h4{
+      margin-top:0;
+      margin-bottom:.5rem;
+      color:var(--success);
+      font-size:.9rem;
+      display:flex;
+      align-items:center;
+      gap:.5rem;
+    }
+
+    .info-card p{
+      margin:.25rem 0;
+      font-size:.85rem;
+    }
+
+    .info-card code{
+      background:var(--glass);
+      padding:.2rem .4rem;
+      border-radius:4px;
+      font-family:monospace;
+      color:var(--accent);
+    }
+
+    .theme-toggle{
+      position:fixed;
+      top:1.5rem;
+      right:1.5rem;
+      background:var(--card);
+      border:1px solid rgba(15,23,36,0.08);
+      border-radius:8px;
+      width:40px;
+      height:40px;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.1rem;
+      color:var(--text);
+      transition:all .2s;
+      z-index:100;
+    }
+
+    [data-theme="dark"] .theme-toggle{
+      border-color:rgba(255,255,255,0.1);
+    }
+
+    .theme-toggle:hover{
+      transform:scale(1.1);
+    }
+
+    .back-link{
+      position:fixed;
+      top:1.5rem;
+      left:1.5rem;
+      color:var(--accent);
+      text-decoration:none;
+      font-weight:600;
+      display:flex;
+      align-items:center;
+      gap:.5rem;
+      transition:all .2s;
+      z-index:100;
+    }
+
+    .back-link:hover{
+      gap:.75rem;
+    }
+
+    .divider{
+      margin:1.5rem 0;
+      padding-top:1.5rem;
+      border-top:1px solid rgba(15,23,36,0.08);
+      text-align:center;
+    }
+
+    [data-theme="dark"] .divider{
+      border-color:rgba(255,255,255,0.1);
+    }
+
+    .divider p{
+      color:var(--muted);
+      font-size:.9rem;
+      margin:.5rem 0;
+    }
+
+    .link-btn{
+      background:none;
+      border:none;
+      color:var(--accent);
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      font-size:.9rem;
+      padding:0;
+      transition:all .2s;
+    }
+
+    .link-btn:hover{
+      text-decoration:underline;
+    }
+
+    @keyframes spin{
+      to{transform:rotate(360deg)}
+    }
+
+    .spinner{
+      display:inline-block;
+      width:12px;
+      height:12px;
+      border:2px solid rgba(255,255,255,0.3);
+      border-top:2px solid #fff;
+      border-radius:50%;
+      animation:spin 0.8s linear infinite;
+    }
+
+    #registerSection{
+      display:none;
+    }
+
+    #registerSection.show{
+      display:block;
+    }
+
+    @media (max-width:640px){
+      body{
+        padding-top:3rem;
+      }
+
+      .section{
+        padding:1.5rem;
+      }
+
+      .section h2{
+        font-size:1.3rem;
+      }
+
+      .form-group label{
+        font-size:.9rem;
+      }
+
+      .btn{
+        font-size:.9rem;
+        padding:.6rem 1rem;
+      }
+
+      .form-two-cols{
+        grid-template-columns:1fr;
+      }
+
+      .back-link, .theme-toggle{
+        top:1rem;
+      }
+
+      .back-link{
+        left:1rem;
+      }
+
+      .theme-toggle{
+        right:1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="alumni-dashboard.html" class="back-link">
+    <i class="fas fa-arrow-left"></i> Back
+  </a>
+
+  <button class="theme-toggle" id="themeToggle">
+    <i class="fa fa-moon"></i>
+  </button>
+
+  <div class="page-wrapper">
+    <div class="container">
+      <!-- Login Section -->
+      <div class="section" id="loginSection">
+        <h2><i class="fas fa-sign-in-alt"></i> Alumni Login</h2>
+        <div class="error-message" id="loginError"></div>
+        <div class="success-message" id="loginSuccess"></div>
+
+        <div class="info-card">
+          <h4><i class="fas fa-info-circle"></i> Demo Accounts</h4>
+          <p><strong>Email:</strong> <code>james.johnson@email.com</code></p>
+          <p><strong>Password:</strong> <code>alumni123</code></p>
+        </div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" placeholder="your.email@email.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-sign-in-alt"></i> Login to Portal
+          </button>
+        </form>
+      </div>
+
+      <!-- Registration Section -->
+      <div class="section" id="registerSection">
+        <h2><i class="fas fa-user-plus"></i> Alumni Registration</h2>
+        <div class="error-message" id="registerError"></div>
+        <div class="success-message" id="registerSuccess"></div>
+
+        <form id="registerForm">
+          <div class="form-two-cols">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" placeholder="John" required>
+            </div>
+
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" placeholder="Doe" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="john.doe@email.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="At least 8 characters" required>
+            <small>Must be at least 8 characters long</small>
+          </div>
+
+          <div class="form-two-cols">
+            <div class="form-group">
+              <label for="graduationYear">Graduation Year</label>
+              <select id="graduationYear" required>
+                <option value="">Select year</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+                <option value="2020">2020</option>
+                <option value="2019">2019</option>
+                <option value="2018">2018</option>
+                <option value="2017">2017</option>
+                <option value="2016">2016</option>
+                <option value="2015">2015</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="degree">Degree</label>
+              <select id="degree" required>
+                <option value="">Select degree</option>
+                <option value="Bachelor's">Bachelor's</option>
+                <option value="Master's">Master's</option>
+                <option value="PhD">PhD</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="major">Major / Field of Study</label>
+            <input type="text" id="major" placeholder="e.g., Computer Science" required>
+          </div>
+
+          <div class="form-group">
+            <label for="company">Current Company</label>
+            <input type="text" id="company" placeholder="e.g., Tech Corp">
+          </div>
+
+          <div class="form-group">
+            <label for="jobTitle">Job Title</label>
+            <input type="text" id="jobTitle" placeholder="e.g., Software Engineer">
+          </div>
+
+          <div class="form-group">
+            <label for="industry">Industry</label>
+            <select id="industry">
+              <option value="">Select industry</option>
+              <option value="Technology">Technology</option>
+              <option value="Finance">Finance</option>
+              <option value="Healthcare">Healthcare</option>
+              <option value="Education">Education</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input type="text" id="location" placeholder="e.g., San Francisco, CA">
+          </div>
+
+       
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Theme Management
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+
+    function setTheme(theme) {
+      if (theme === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+        sessionStorage.setItem('theme', 'dark');
+        themeToggle.innerHTML = '<i class="fa fa-sun"></i>';
+      } else {
+        root.removeAttribute('data-theme');
+        sessionStorage.setItem('theme', 'light');
+        themeToggle.innerHTML = '<i class="fa fa-moon"></i>';
+      }
+    }
+
+    themeToggle.addEventListener('click', () => {
+      setTheme(root.hasAttribute('data-theme') ? 'light' : 'dark');
+    });
+
+    // Initialize theme
+    const savedTheme = sessionStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      setTheme('dark');
+    }
+
+    // Section Toggle Functions
+    function showRegister() {
+      document.getElementById('loginSection').style.display = 'none';
+      document.getElementById('registerSection').classList.add('show');
+      document.getElementById('firstName').focus();
+    }
+
+    function showLogin() {
+      document.getElementById('registerSection').classList.remove('show');
+      document.getElementById('loginSection').style.display = 'block';
+      document.getElementById('loginEmail').focus();
+    }
+
+    // Login Handler
+    const loginForm = document.getElementById('loginForm');
+    const loginError = document.getElementById('loginError');
+    const loginSuccess = document.getElementById('loginSuccess');
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginError.classList.remove('show');
+      loginSuccess.classList.remove('show');
+
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+      const btn = loginForm.querySelector('.btn-primary');
+      const originalBtnText = btn.innerHTML;
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Signing in...';
+
+      try {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+
+        if (email === 'james.johnson@email.com' && password === 'alumni123') {
+          sessionStorage.setItem('alumniLoggedIn', 'true');
+          sessionStorage.setItem('alumniName', 'James Johnson');
+          sessionStorage.setItem('alumniEmail', email);
+          sessionStorage.setItem('alumniYear', '2015');
+          loginSuccess.textContent = 'Login successful! Redirecting to your portal...';
+          loginSuccess.classList.add('show');
+          setTimeout(() => {
+            window.location.href = 'alumni-portal.html';
+          }, 1500);
+        } else {
+          loginError.textContent = 'Invalid credentials. Try: james.johnson@email.com / alumni123';
+          loginError.classList.add('show');
+          btn.disabled = false;
+          btn.innerHTML = originalBtnText;
+        }
+      } catch (error) {
+        loginError.textContent = 'An error occurred. Please try again.';
+        loginError.classList.add('show');
+        btn.disabled = false;
+        btn.innerHTML = originalBtnText;
+      }
+    });
+
+    // Registration Handler
+    const registerForm = document.getElementById('registerForm');
+    const registerError = document.getElementById('registerError');
+    const registerSuccess = document.getElementById('registerSuccess');
+
+    registerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      registerError.classList.remove('show');
+      registerSuccess.classList.remove('show');
+
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const password = document.getElementById('password').value;
+      const graduationYear = document.getElementById('graduationYear').value;
+      const btn = registerForm.querySelector('.btn-primary');
+      const originalBtnText = btn.innerHTML;
+
+      if (password.length < 8) {
+        registerError.textContent = 'Password must be at least 8 characters';
+        registerError.classList.add('show');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Creating account...';
+
+      try {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+
+        const profileData = {
+          firstName,
+          lastName,
+          email,
+          graduationYear,
+          degree: document.getElementById('degree').value,
+          major: document.getElementById('major').value,
+          company: document.getElementById('company').value,
+          jobTitle: document.getElementById('jobTitle').value,
+          industry: document.getElementById('industry').value,
+          location: document.getElementById('location').value,
+          savedDate: new Date().toISOString()
+        };
+
+        sessionStorage.setItem('alumniProfile', JSON.stringify(profileData));
+        sessionStorage.setItem('alumniLoggedIn', 'true');
+        sessionStorage.setItem('alumniName', `${firstName} ${lastName}`);
+        sessionStorage.setItem('alumniEmail', email);
+
+        registerSuccess.textContent = `Account created successfully! Welcome, ${firstName}!`;
+        registerSuccess.classList.add('show');
+
+        setTimeout(() => {
+          window.location.href = 'alumni-portal.html';
+        }, 1500);
+      } catch (error) {
+        registerError.textContent = 'An error occurred. Please try again.';
+        registerError.classList.add('show');
+        btn.disabled = false;
+        btn.innerHTML = originalBtnText;
+      }
+    });
+  </script>
+</body>
+</html>

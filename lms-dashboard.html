@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Management System — Private University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  
+  <!-- External CSS Files -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/footer.css">
+  
+  <!-- Page-specific styles only -->
+  <style>
+    .feature-box {
+      padding: 1.5rem;
+      background: rgba(11, 94, 215, 0.05);
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .feature-box h4 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+
+    .feature-box p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .portal-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .portal-card {
+      text-align: center;
+    }
+
+    .portal-card-icon {
+      font-size: 3rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .portal-card h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="header-logo">
+      <i class="fas fa-graduation-cap"></i>
+      <span>Private University</span>
+    </a>
+
+    <nav class="header-nav" id="headerNav">
+      <a href="index.html" class="active">Home</a>
+      <a href="enrollment-dashboard.html">Enrollment</a>
+      <a href="lms-dashboard.html">LMS</a>
+      <a href="alumni-dashboard.html">Alumni</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" style="padding: 2rem 0;">
+      <div class="container">
+        <h1>Learning Management System</h1>
+        <p class="muted" style="margin-bottom: 0;">Complete course management, content delivery, and student engagement platform</p>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section">
+      <div class="container">
+        <h2>LMS Components</h2>
+        
+        <!-- Portal Access Cards -->
+        <div class="portal-cards">
+          <div class="card portal-card">
+            <div class="portal-card-icon"><i class="fas fa-chalkboard-user"></i></div>
+            <h3 style="margin-top: 0;">Instructor Portal</h3>
+            <p class="muted">Create courses, upload materials, manage assignments and assessments</p>
+            <a href="lms-instructor-login.html" class="btn btn-primary">Instructor Login</a>
+          </div>
+
+          <div class="card portal-card">
+            <div class="portal-card-icon"><i class="fas fa-graduation-cap"></i></div>
+            <h3 style="margin-top: 0;">Student Portal</h3>
+            <p class="muted">Access courses, submit assignments, take quizzes, and track progress</p>
+            <a href="lms-student-login.html" class="btn btn-primary">Student Login</a>
+          </div>
+        </div>
+
+        <!-- System Overview Card -->
+        <div class="card">
+          <h2>System Overview</h2>
+          <p>The Learning Management System (LMS) provides a comprehensive platform for course management and student learning. Instructors can create courses, upload instructional materials, design assignments and assessments, and monitor student progress. Students access course content, submit assignments, participate in discussions, and take quizzes. The system automatically records all learning activities in a centralized database, enabling effective communication, coordinated content distribution, and continuous academic monitoring.</p>
+          
+          <h3 style="margin-top: 2rem;">Key Features</h3>
+          <div class="features-grid">
+            <div class="feature-box">
+              <h4><i class="fas fa-book"></i> Course Management</h4>
+              <p>Create and organize courses by semester and program with detailed syllabus and learning objectives.</p>
+            </div>
+
+            <div class="feature-box">
+              <h4><i class="fas fa-file-upload"></i> Content Distribution</h4>
+              <p>Upload lectures, reading materials, videos, and resources organized by module or week.</p>
+            </div>
+
+            <div class="feature-box">
+              <h4><i class="fas fa-tasks"></i> Assignment Management</h4>
+              <p>Create, distribute, and manage assignments with due dates and submission tracking.</p>
+            </div>
+
+            <div class="feature-box">
+              <h4><i class="fas fa-question-circle"></i> Assessment Tools</h4>
+              <p>Design quizzes and exams with automatic grading and detailed analytics.</p>
+            </div>
+
+            <div class="feature-box">
+              <h4><i class="fas fa-comments"></i> Discussion Forums</h4>
+              <p>Enable student-to-student and student-to-instructor communication and collaboration.</p>
+            </div>
+
+            <div class="feature-box">
+              <h4><i class="fas fa-chart-line"></i> Progress Tracking</h4>
+              <p>Monitor student progress, engagement, and performance with comprehensive analytics.</p>
+            </div>
+
+            <div class="feature-box">
+              <h4><i class="fas fa-inbox"></i> Gradebook</h4>
+              <p>Centralized grading system with automatic calculations and grade reporting.</p>
+            </div>
+
+            <div class="feature-box">
+              <h4><i class="fas fa-database"></i> Data Archive</h4>
+              <p>Automatic archiving of all course activities and learning records for institutional records.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER - Same on all pages -->
+  <footer class="footer">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+        <div>
+          <h4>Private University</h4>
+          <p class="muted">123 University Avenue, College City, ST 12345</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul style="list-style: none; padding: 0; margin: 0;">
+            <li><a href="index.html" style="color: inherit; text-decoration: none;">Home</a></li>
+            <li><a href="#" style="color: inherit; text-decoration: none;">About</a></li>
+            <li><a href="index.html#contact" style="color: inherit; text-decoration: none;">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p class="muted">(555) 123-4567<br>info@privateu.edu</p>
+        </div>
+      </div>
+      <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; text-align: center; color: rgba(255,255,255,0.7);">
+        <p>&copy; 2026 Private University. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- EXTERNAL JAVASCRIPT -->
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="script.js"></script>
+
+  <!-- Page-specific JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      setActiveNav();
+      initNav();
+    });
+  </script>
+</body>
+</html>

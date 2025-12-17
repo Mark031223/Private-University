@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Application Status — Private University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/enrollment.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+ 
+  <header class="header">
+    <a href="index.html" class="header-logo">
+      <i class="fas fa-graduation-cap"></i>
+      <span>Private University</span>
+    </a>
+
+    <nav class="header-nav" id="headerNav">
+      <a href="index.html" class="active">Home</a>
+      <a href="enrollment-dashboard.html">Enrollment</a>
+      <a href="lms-dashboard.html">LMS</a>
+      <a href="alumni-dashboard.html">Alumni</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+  <main>
+    <section class="section">
+      <div class="container" style="max-width:700px;">
+        <div style="text-align:center;margin-bottom:3rem;">
+          <div id="statusIcon" style="font-size:4rem;margin-bottom:1rem;"></div>
+          <h1 style="margin:0 0 .5rem;">Application Submitted</h1>
+          <p class="muted" style="font-size:1rem;">Your application is under review</p>
+        </div>
+
+        <div id="applicationCard" class="card" style="margin-bottom:2rem;"></div>
+
+        <div class="card">
+          <h2>What Happens Next?</h2>
+          
+          <div style="margin:1.5rem 0;">
+            <div style="display:flex;gap:1rem;margin-bottom:1.5rem;">
+              <div style="min-width:40px;text-align:center;">
+                <div style="width:40px;height:40px;border-radius:50%;background:var(--success);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">1</div>
+              </div>
+              <div>
+                <h4 style="margin:0 0 .25rem;">Document Verification</h4>
+                <p style="margin:0;color:var(--muted);font-size:.9rem;">The registrar will verify your submitted documents for authenticity and completeness.</p>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:1rem;margin-bottom:1.5rem;">
+              <div style="min-width:40px;text-align:center;">
+                <div style="width:40px;height:40px;border-radius:50%;background:var(--muted);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">2</div>
+              </div>
+              <div>
+                <h4 style="margin:0 0 .25rem;">Data Validation</h4>
+                <p style="margin:0;color:var(--muted);font-size:.9rem;">Your information will be validated and encoded into the system.</p>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:1rem;margin-bottom:1.5rem;">
+              <div style="min-width:40px;text-align:center;">
+                <div style="width:40px;height:40px;border-radius:50%;background:var(--muted);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">3</div>
+              </div>
+              <div>
+                <h4 style="margin:0 0 .25rem;">Course Assignment</h4>
+                <p style="margin:0;color:var(--muted);font-size:.9rem;">You will be assigned to appropriate courses based on your program.</p>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:1rem;margin-bottom:1.5rem;">
+              <div style="min-width:40px;text-align:center;">
+                <div style="width:40px;height:40px;border-radius:50%;background:var(--muted);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">4</div>
+              </div>
+              <div>
+                <h4 style="margin:0 0 .25rem;">Notification</h4>
+                <p style="margin:0;color:var(--muted);font-size:.9rem;">You will receive a notification once the registrar accepts or rejects your application.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding:1rem;background:rgba(14,165,233,0.05);border:1px solid rgba(14,165,233,0.2);border-radius:8px;">
+            <h4 style="margin-top:0;color:var(--info);"><i class="fas fa-info-circle"></i> Typical Processing Time</h4>
+            <p style="margin:0;font-size:.9rem;">Your application will typically be processed within 3-5 business days. You can check your status anytime by refreshing this page.</p>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:2rem;">
+          <a href="index.html" class="btn primary" style="display:inline-block;padding:.75rem 1.5rem;">Back to Home</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© 2025 Private University — Enrollment System</div>
+  </footer>
+
+  <style>
+    .status-item {
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+    }
+
+    .status-item.completed {
+      background: rgba(46, 204, 113, 0.1);
+      border-left: 4px solid var(--success);
+    }
+
+    .status-item.pending {
+      background: rgba(14, 165, 233, 0.1);
+      border-left: 4px solid var(--info);
+    }
+
+    .status-item.rejected {
+      background: rgba(244, 67, 54, 0.1);
+      border-left: 4px solid #d32f2f;
+    }
+  </style>
+
+  <script src="script.js"></script>
+  <script>
+    const appData = JSON.parse(localStorage.getItem('studentApplication') || '{}');
+    
+    if (!appData.id) {
+      window.location.href = 'enrollment-step1.html';
+    }
+
+    // Display application info
+    const statusIcon = document.getElementById('statusIcon');
+    const applicationCard = document.getElementById('applicationCard');
+    
+    // Check if status has been updated by registrar
+    const approvalStatus = localStorage.getItem('applicationApproval_' + appData.id);
+    
+    if (approvalStatus === 'approved') {
+      statusIcon.innerHTML = '<i class="fas fa-check-circle" style="color:var(--success);"></i>';
+      applicationCard.innerHTML = `
+        <h2 style="color:var(--success);margin-top:0;"><i class="fas fa-check"></i> Application Approved!</h2>
+        <p class="muted">Congratulations! Your application has been accepted.</p>
+        
+        <div style="padding:1.5rem;background:rgba(46,204,113,0.05);border:1px solid rgba(46,204,113,0.2);border-radius:8px;margin-bottom:1.5rem;">
+          <h4 style="margin-top:0;">Application Details</h4>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-size:.9rem;">
+            <div>
+              <div style="color:var(--muted);margin-bottom:.25rem;">Application ID</div>
+              <div style="font-weight:600;">${appData.id}</div>
+            </div>
+            <div>
+              <div style="color:var(--muted);margin-bottom:.25rem;">Status</div>
+              <span class="badge success" style="background:rgba(46,204,113,0.1);color:var(--success);">APPROVED</span>
+            </div>
+            <div>
+              <div style="color:var(--muted);margin-bottom:.25rem;">Submitted Date</div>
+              <div style="font-weight:600;">${appData.submittedDate}</div>
+            </div>
+            <div>
+              <div style="color:var(--muted);margin-bottom:.25rem;">Approved Date</div>
+              <div style="font-weight:600;">${new Date().toISOString().split('T')[0]}</div>
+            </div>
+          </div>
+        </div>
+        
+        <div style="padding:1rem;background:rgba(46,204,113,0.05);border:1px solid rgba(46,204,113,0.2);border-radius:8px;">
+          <h4 style="margin-top:0;color:var(--success);"><i class="fas fa-envelope"></i> Notification Sent</h4>
+          <p style="margin:0;font-size:.9rem;">An approval notification has been sent. You can now proceed with course registration in the LMS.</p>
+        </div>
+        
+        <div style="margin-top:1.5rem;">
+          <a href="index.html" class="btn primary" style="display:inline-block;width:100%;text-align:center;padding:.75rem;">Proceed to LMS</a>
+        </div>
+      `;
+      document.title = 'Application Approved — Private University';
+    } else if (approvalStatus === 'rejected') {
+      statusIcon.innerHTML = '<i class="fas fa-times-circle" style="color:#d32f2f;"></i>';
+      applicationCard.innerHTML = `
+        <h2 style="color:#d32f2f;margin-top:0;"><i class="fas fa-times"></i> Application Not Approved</h2>
+        <p class="muted">Your application has been reviewed and unfortunately was not approved at this time.</p>
+        
+        <div style="padding:1.5rem;background:rgba(244,67,54,0.05);border:1px solid rgba(244,67,54,0.2);border-radius:8px;margin-bottom:1.5rem;">
+          <h4 style="margin-top:0;">Application Details</h4>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-size:.9rem;">
+            <div>
+              <div style="color:var(--muted);margin-bottom:.25rem;">Application ID</div>
+              <div style="font-weight:600;">${appData.id}</div>
+            </div>
+            <div>
+              <div style="color:var(--muted);margin-bottom:.25rem;">Status</div>
+              <span class="badge" style="background:rgba(244,67,54,0.1);color:#d32f2f;">REJECTED</span>
+            </div>
+          </div>
+        </div>
+        
+        <div style="padding:1rem;background:rgba(244,67,54,0.05);border:1px solid rgba(244,67,54,0.2);border-radius:8px;margin-bottom:1.5rem;">
+          <h4 style="margin-top:0;color:#d32f2f;"><i class="fas fa-exclamation-triangle"></i> Reason for Rejection</h4>
+          <p style="margin:0;font-size:.9rem;">Your documents did not meet the required standards or there were missing required documents. Please contact the admissions office for more details.</p>
+        </div>
+        
+        <div style="text-align:center;margin-top:1.5rem;">
+          <p style="color:var(--muted);margin-bottom:1rem;">You may reapply in the next enrollment period.</p>
+          <a href="enrollment-step1.html" class="btn ghost" style="display:inline-block;padding:.75rem 1.5rem;">Submit New Application</a>
+        </div>
+      `;
+      document.title = 'Application Status — Private University';
+    } else {
+      statusIcon.innerHTML = '<i class="fas fa-hourglass-half" style="color:var(--warn);"></i>';
+      applicationCard.innerHTML = `
+        <div style="padding:1.5rem;background:rgba(245,158,11,0.05);border:1px solid rgba(245,158,11,0.2);border-radius:8px;">
+          <h4 style="margin-top:0;color:var(--warn);">Application Status: Pending Review</h4>
+          <p style="margin:0.75rem 0 0;color:var(--muted);font-size:.9rem;">
+            <strong>Application ID:</strong> ${appData.id}<br/>
+            <strong>Submitted:</strong> ${appData.submittedDate}<br/>
+            <strong>Current Status:</strong> Awaiting registrar review
+          </p>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

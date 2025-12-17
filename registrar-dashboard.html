@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Registrar Dashboard — Private University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Private University</a>
+      <div style="flex:1;"></div>
+      <div class="header-actions">
+        <button id="darkToggle" class="btn icon"><i class="fa fa-moon"></i></button>
+        <span id="registrarInfo" style="color:var(--muted);font-size:.9rem;margin:0 1rem;"></span>
+        <button class="btn ghost" onclick="logout();"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;">
+          <h1 style="margin:0;">Registrar Dashboard</h1>
+          <div style="text-align:right;">
+            <p style="margin:0;color:var(--muted);font-size:.9rem;">Enrollment Management System</p>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:2rem;">
+          <div class="card" style="text-align:center;">
+            <div style="font-size:2.5rem;color:var(--warn);margin-bottom:.5rem;"><i class="fas fa-hourglass-half"></i></div>
+            <div style="font-size:1.5rem;font-weight:700;color:var(--text);">3</div>
+            <p style="margin:0;color:var(--muted);font-size:.9rem;">Pending Applications</p>
+          </div>
+
+          <div class="card" style="text-align:center;">
+            <div style="font-size:2.5rem;color:var(--success);margin-bottom:.5rem;"><i class="fas fa-check-circle"></i></div>
+            <div style="font-size:1.5rem;font-weight:700;color:var(--text);">12</div>
+            <p style="margin:0;color:var(--muted);font-size:.9rem;">Approved This Month</p>
+          </div>
+
+          <div class="card" style="text-align:center;">
+            <div style="font-size:2.5rem;color:#e74c3c;margin-bottom:.5rem;"><i class="fas fa-times-circle"></i></div>
+            <div style="font-size:1.5rem;font-weight:700;color:var(--text);">2</div>
+            <p style="margin:0;color:var(--muted);font-size:.9rem;">Rejected This Month</p>
+          </div>
+
+          <div class="card" style="text-align:center;">
+            <div style="font-size:2.5rem;color:var(--info);margin-bottom:.5rem;"><i class="fas fa-chart-bar"></i></div>
+            <div style="font-size:1.5rem;font-weight:700;color:var(--text);">95%</div>
+            <p style="margin:0;color:var(--muted);font-size:.9rem;">Processing Rate</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Pending Student Applications</h2>
+          <p class="muted">Applications awaiting document verification and processing</p>
+
+          <div style="margin-top:1.5rem;">
+            <div id="pendingList">
+              <!-- Applications will be populated here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© 2025 Private University — Registrar Portal</div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Check if registrar is logged in
+    if (!localStorage.getItem('registrarLoggedIn')) {
+      window.location.href = 'registrar-login.html';
+    }
+
+    // Display registrar info
+    const registrarName = localStorage.getItem('registrarName');
+    document.getElementById('registrarInfo').innerHTML = `<i class="fas fa-user-tie"></i> ${registrarName}`;
+
+    // Mock pending applications
+    const pendingApplications = [
+      {
+        id: 'APP-2025-001',
+        name: 'John Doe',
+        email: 'john@example.com',
+        program: 'Bachelor of Computer Science',
+        submittedDate: '2025-12-15',
+        documents: 4,
+        status: 'Pending Verification'
+      },
+      {
+        id: 'APP-2025-002',
+        name: 'Sarah Johnson',
+        email: 'sarah@example.com',
+        program: 'Master of Business Administration',
+        submittedDate: '2025-12-14',
+        documents: 4,
+        status: 'Pending Verification'
+      },
+      {
+        id: 'APP-2025-003',
+        name: 'Michael Chen',
+        email: 'michael@example.com',
+        program: 'Master of Science in Data Science',
+        submittedDate: '2025-12-16',
+        documents: 3,
+        status: 'Incomplete Documents'
+      }
+    ];
+
+    // Render pending applications
+    const pendingList = document.getElementById('pendingList');
+    pendingApplications.forEach(app => {
+      const statusColor = app.status === 'Incomplete Documents' ? 'var(--warn)' : 'var(--info)';
+      const html = `
+        <div style="padding:1.25rem;border:1px solid rgba(15,23,36,0.08);border-radius:10px;margin-bottom:1rem;background:var(--glass);">
+          <div style="display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;">
+            <div>
+              <div style="display:flex;align-items:center;gap:1rem;margin-bottom:.75rem;">
+                <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--info));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:1.1rem;">${app.name.charAt(0)}</div>
+                <div>
+                  <h3 style="margin:0;font-size:1.05rem;">${app.name}</h3>
+                  <p style="margin:0.25rem 0 0;color:var(--muted);font-size:.85rem;">${app.id}</p>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1rem;font-size:.85rem;">
+                <div>
+                  <div style="color:var(--muted);margin-bottom:.25rem;">Program</div>
+                  <div style="font-weight:600;">${app.program}</div>
+                </div>
+                <div>
+                  <div style="color:var(--muted);margin-bottom:.25rem;">Documents</div>
+                  <div style="font-weight:600;">${app.documents}/4</div>
+                </div>
+                <div>
+                  <div style="color:var(--muted);margin-bottom:.25rem;">Submitted</div>
+                  <div style="font-weight:600;">${app.submittedDate}</div>
+                </div>
+                <div>
+                  <div style="color:var(--muted);margin-bottom:.25rem;">Status</div>
+                  <div style="font-weight:600;color:${statusColor};">${app.status}</div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:.5rem;">
+              <button class="btn primary" style="padding:.6rem .9rem;font-size:.9rem;" onclick="reviewApplication('${app.id}', '${app.name}');">
+                <i class="fas fa-eye"></i> Review
+              </button>
+              <button class="btn ghost" style="padding:.6rem .9rem;font-size:.9rem;" onclick="viewDetails('${app.id}');">
+                <i class="fas fa-info-circle"></i> Details
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      pendingList.innerHTML += html;
+    });
+
+    function reviewApplication(appId, studentName) {
+      // Store the application being reviewed
+      localStorage.setItem('currentAppId', appId);
+      localStorage.setItem('currentStudentName', studentName);
+      window.location.href = 'enrollment-step2.html';
+    }
+
+    function viewDetails(appId) {
+      alert(`Application Details: ${appId}\n\nThis would show full application details.`);
+    }
+
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        localStorage.removeItem('registrarLoggedIn');
+        localStorage.removeItem('registrarName');
+        localStorage.removeItem('currentAppId');
+        localStorage.removeItem('currentStudentName');
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enrollment System Dashboard — Private University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  
+  <!-- External CSS Files -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/enrollment.css">
+</head>
+<body>
+   <header class="header">
+    <a href="index.html" class="header-logo">
+      <i class="fas fa-graduation-cap"></i>
+      <span>Private University</span>
+    </a>
+
+    <nav class="header-nav" id="headerNav">
+      <a href="index.html" class="active">Home</a>
+      <a href="enrollment-dashboard.html">Enrollment</a>
+      <a href="lms-dashboard.html">LMS</a>
+      <a href="alumni-dashboard.html">Alumni</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" style="padding: 2rem 0;">
+      <div class="container">
+        <h1>Enrollment System</h1>
+        <p class="muted" style="margin-bottom: 0;">Complete student enrollment process with application, verification, and confirmation</p>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section">
+      <div class="container">
+        <h2>Enrollment System Overview</h2>
+        
+        <!-- Quick Access Cards -->
+        <div class="process-grid">
+          <a href="enrollment-step1.html" class="process-card">
+            <div class="step-number">S</div>
+            <h3>Student Portal</h3>
+            <p>Submit application form</p>
+            <div class="step-icon"><i class="fas fa-user"></i></div>
+          </a>
+
+          <a href="registrar-login.html" class="process-card">
+            <div class="step-number">R</div>
+            <h3>Registrar Portal</h3>
+            <p>Verify and process applications</p>
+            <div class="step-icon"><i class="fas fa-user-tie"></i></div>
+          </a>
+        </div>
+
+        <!-- 6-Step Process (Informational) -->
+        <h3 style="margin-top: 3rem;">6-Step Enrollment Process</h3>
+        <div class="process-grid" style="opacity: 0.7;">
+          <div class="process-card" style="cursor: default;">
+            <div class="step-number">1</div>
+            <h3>Student Application</h3>
+            <p>Submit application form and documents</p>
+            <div class="step-icon"><i class="fas fa-file-alt"></i></div>
+          </div>
+
+          <div class="process-card" style="cursor: default;">
+            <div class="step-number">2</div>
+            <h3>Document Verification</h3>
+            <p>Registrar verifies documents</p>
+            <div class="step-icon"><i class="fas fa-check-circle"></i></div>
+          </div>
+
+          <div class="process-card" style="cursor: default;">
+            <div class="step-number">3</div>
+            <h3>Data Encoding</h3>
+            <p>Validate and encode student data</p>
+            <div class="step-icon"><i class="fas fa-database"></i></div>
+          </div>
+
+          <div class="process-card" style="cursor: default;">
+            <div class="step-number">4</div>
+            <h3>Course Assignment</h3>
+            <p>Assign subjects and sections</p>
+            <div class="step-icon"><i class="fas fa-book"></i></div>
+          </div>
+
+          <div class="process-card" style="cursor: default;">
+            <div class="step-number">5</div>
+            <h3>Database Update</h3>
+            <p>Update centralized database</p>
+            <div class="step-icon"><i class="fas fa-server"></i></div>
+          </div>
+
+          <div class="process-card" style="cursor: default;">
+            <div class="step-number">6</div>
+            <h3>Confirmation</h3>
+            <p>Generate confirmation documents</p>
+            <div class="step-icon"><i class="fas fa-certificate"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER - Same on all pages -->
+  <footer class="footer">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+        <div>
+          <h4>Private University</h4>
+          <p class="muted">123 University Avenue, College City, ST 12345</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul style="list-style: none; padding: 0; margin: 0;">
+            <li><a href="index.html" style="color: inherit; text-decoration: none;">Home</a></li>
+            <li><a href="#" style="color: inherit; text-decoration: none;">About</a></li>
+            <li><a href="index.html#contact" style="color: inherit; text-decoration: none;">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p class="muted">(555) 123-4567<br>info@privateu.edu</p>
+        </div>
+      </div>
+      <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; text-align: center; color: rgba(255,255,255,0.7);">
+        <p>&copy; 2026 Private University. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- EXTERNAL JAVASCRIPT -->
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="script.js"></script>
+
+  <!-- Page-specific JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      setActiveNav();
+      initNav();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Alumni Office Dashboard — Alumni Tracking System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#0b5ed7;
+      --accent-2:#063a6b;
+      --success:#2ecc71;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+      --text:#0f1724;
+      --glass: rgba(11,94,215,0.06);
+      --shadow-sm: 0 2px 8px rgba(3,12,30,0.06);
+      --shadow-md: 0 10px 30px rgba(3,12,30,0.08);
+    }
+
+    [data-theme="dark"]{
+      --bg:#071028;
+      --card:#0b1220;
+      --muted:#9aa7b2;
+      --accent:#3ea0ff;
+      --accent-2:#07263f;
+      --text:#e6f0fb;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      background:var(--bg);
+      color:var(--text);
+    }
+
+    .layout{
+      display:flex;
+      min-height:100vh;
+    }
+
+    .sidebar{
+      width:260px;
+      background:var(--card);
+      border-right:1px solid rgba(15,23,36,0.08);
+      padding:2rem 1.5rem;
+      overflow-y:auto;
+      position:fixed;
+      height:100vh;
+      left:0;
+      top:0;
+    }
+
+    .main-content{
+      margin-left:260px;
+      flex:1;
+      padding:2rem;
+    }
+
+    .logo{
+      font-size:1.2rem;
+      font-weight:700;
+      color:var(--accent-2);
+      margin-bottom:2rem;
+      display:flex;
+      align-items:center;
+      gap:.5rem;
+    }
+
+    .nav-list{
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+
+    .nav-item{
+      margin-bottom:.5rem;
+    }
+
+    .nav-link{
+      display:flex;
+      align-items:center;
+      gap:.75rem;
+      padding:.75rem;
+      color:var(--muted);
+      text-decoration:none;
+      border-radius:8px;
+      transition:all .2s;
+      font-size:.95rem;
+      width:100%;
+      border:none;
+      background:none;
+      cursor:pointer;
+      text-align:left;
+      font-family:inherit;
+    }
+
+    .nav-link:hover,.nav-link.active{
+      background:var(--glass);
+      color:var(--accent);
+    }
+
+    .nav-link i{
+      width:20px;
+      text-align:center;
+    }
+
+    .theme-toggle,.user-menu{
+      width:100%;
+      display:flex;
+      align-items:center;
+      gap:.75rem;
+      padding:.75rem;
+      border:none;
+      background:var(--glass);
+      border-radius:8px;
+      cursor:pointer;
+      color:var(--text);
+      font-family:inherit;
+      margin-top:2rem;
+      font-size:.95rem;
+    }
+
+    .theme-toggle:hover,.user-menu:hover{
+      background:rgba(11,94,215,0.12);
+    }
+
+    .header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:2rem;
+    }
+
+    .header h1{
+      margin:0;
+      font-size:2rem;
+    }
+
+    .header-actions{
+      display:flex;
+      gap:1rem;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:.5rem;
+      padding:.75rem 1.5rem;
+      border:0;
+      border-radius:8px;
+      font-size:.95rem;
+      cursor:pointer;
+      font-weight:600;
+      transition:all .2s;
+      font-family:inherit;
+    }
+
+    .btn-primary{
+      background:var(--accent);
+      color:#fff;
+      box-shadow:0 4px 12px rgba(11,94,215,0.25);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-2px);
+    }
+
+    .btn-secondary{
+      background:var(--glass);
+      color:var(--accent);
+      border:1px solid rgba(11,94,215,0.2);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:1.5rem;
+      margin-bottom:2rem;
+    }
+
+    .stat-card{
+      background:var(--card);
+      padding:1.5rem;
+      border-radius:12px;
+      box-shadow:var(--shadow-sm);
+      border:1px solid rgba(15,23,36,0.06);
+    }
+
+    .stat-label{
+      color:var(--muted);
+      font-size:.9rem;
+      margin-bottom:.5rem;
+      text-transform:uppercase;
+      letter-spacing:.5px;
+    }
+
+    .stat-value{
+      font-size:2rem;
+      font-weight:700;
+      color:var(--accent);
+    }
+
+    .stat-icon{
+      font-size:2.5rem;
+      color:var(--accent);
+      margin-bottom:.5rem;
+      opacity:.7;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      box-shadow:var(--shadow-sm);
+      border:1px solid rgba(15,23,36,0.06);
+      overflow:hidden;
+      margin-bottom:1.5rem;
+    }
+
+    .card-header{
+      padding:1.5rem;
+      border-bottom:1px solid rgba(15,23,36,0.06);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .card-title{
+      font-size:1.2rem;
+      font-weight:600;
+      margin:0;
+      display:flex;
+      align-items:center;
+      gap:.75rem;
+    }
+
+    .card-content{
+      padding:1.5rem;
+    }
+
+    .alumni-list{
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+
+    .alumni-item{
+      padding:1rem;
+      border-bottom:1px solid rgba(15,23,36,0.06);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .alumni-item:last-child{
+      border-bottom:none;
+    }
+
+    .alumni-info{
+      flex:1;
+    }
+
+    .alumni-name{
+      font-weight:600;
+      margin:0 0 .25rem;
+    }
+
+    .alumni-details{
+      color:var(--muted);
+      font-size:.85rem;
+      margin:0;
+    }
+
+    .alumni-actions{
+      display:flex;
+      gap:.5rem;
+    }
+
+    .alumni-actions button{
+      padding:.5rem .75rem;
+      border:1px solid rgba(11,94,215,0.2);
+      background:var(--glass);
+      color:var(--accent);
+      border-radius:6px;
+      cursor:pointer;
+      font-size:.8rem;
+      font-weight:600;
+      transition:all .2s;
+      font-family:inherit;
+    }
+
+    .alumni-actions button:hover{
+      background:rgba(11,94,215,0.15);
+    }
+
+    .event-list{
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+
+    .event-item{
+      padding:1rem;
+      border-bottom:1px solid rgba(15,23,36,0.06);
+    }
+
+    .event-item:last-child{
+      border-bottom:none;
+    }
+
+    .event-title{
+      font-weight:600;
+      margin:0 0 .25rem;
+    }
+
+    .event-meta{
+      color:var(--muted);
+      font-size:.85rem;
+      margin:0;
+    }
+
+    .event-status{
+      display:inline-block;
+      margin-top:.5rem;
+      padding:.25rem .75rem;
+      border-radius:999px;
+      font-size:.75rem;
+      font-weight:600;
+    }
+
+    .status-upcoming{
+      background:rgba(11,94,215,0.1);
+      color:var(--accent);
+    }
+
+    .status-completed{
+      background:rgba(46,204,113,0.1);
+      color:var(--success);
+    }
+
+    .modal{
+      display:none;
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      bottom:0;
+      background:rgba(0,0,0,0.5);
+      z-index:1000;
+      align-items:center;
+      justify-content:center;
+      padding:1rem;
+    }
+
+    .modal.show{
+      display:flex;
+    }
+
+    .modal-content{
+      background:var(--card);
+      border-radius:12px;
+      padding:2rem;
+      max-width:500px;
+      width:100%;
+      max-height:80vh;
+      overflow-y:auto;
+    }
+
+    .modal-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:1.5rem;
+    }
+
+    .modal-header h2{
+      margin:0;
+      font-size:1.5rem;
+    }
+
+    .modal-close{
+      background:none;
+      border:none;
+      font-size:1.5rem;
+      cursor:pointer;
+      color:var(--muted);
+    }
+
+    .form-group{
+      margin-bottom:1rem;
+    }
+
+    .form-group label{
+      display:block;
+      margin-bottom:.5rem;
+      font-weight:600;
+      font-size:.95rem;
+    }
+
+    .form-group input,.form-group textarea{
+      width:100%;
+      padding:.75rem;
+      border:1px solid rgba(15,23,36,0.08);
+      border-radius:8px;
+      background:transparent;
+      color:var(--text);
+      font-size:1rem;
+      font-family:inherit;
+    }
+
+    .form-group input:focus,.form-group textarea:focus{
+      outline:none;
+      border-color:var(--accent);
+      box-shadow:0 0 0 3px var(--glass);
+    }
+
+    @media (max-width:980px){
+      .sidebar{
+        width:200px;
+        padding:1.5rem 1rem;
+      }
+
+      .main-content{
+        margin-left:200px;
+        padding:1.5rem;
+      }
+
+      .header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:1rem;
+      }
+
+      .header-actions{
+        width:100%;
+      }
+    }
+
+    @media (max-width:640px){
+      .sidebar{
+        width:70px;
+        padding:1rem;
+      }
+
+      .main-content{
+        margin-left:70px;
+        padding:1rem;
+      }
+
+      .logo i{
+        font-size:1.5rem;
+      }
+
+      .nav-link span{
+        display:none;
+      }
+
+      .header h1{
+        font-size:1.5rem;
+      }
+
+      .grid{
+        grid-template-columns:1fr;
+      }
+
+      .alumni-item{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:.5rem;
+      }
+
+      .alumni-actions{
+        width:100%;
+      }
+
+      .alumni-actions button{
+        flex:1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo">
+        <i class="fas fa-users-cog"></i>
+        <span style="display:none;margin-left:.5rem;">Alumni Office</span>
+      </div>
+
+      <nav>
+        <ul class="nav-list">
+          <li class="nav-item">
+            <button class="nav-link active" onclick="navigateTo('dashboard')">
+              <i class="fas fa-chart-line"></i>
+              <span>Dashboard</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" onclick="navigateTo('alumni')">
+              <i class="fas fa-users"></i>
+              <span>Alumni Records</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" onclick="navigateTo('events')">
+              <i class="fas fa-calendar"></i>
+              <span>Events</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" onclick="navigateTo('analytics')">
+              <i class="fas fa-bar-chart"></i>
+              <span>Analytics</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" onclick="navigateTo('reports')">
+              <i class="fas fa-file-pdf"></i>
+              <span>Reports</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-moon"></i>
+        <span>Theme</span>
+      </button>
+
+      <button class="user-menu" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </button>
+    </aside>
+
+    <main class="main-content">
+      <div class="header">
+        <div>
+          <h1>Alumni Office Dashboard</h1>
+          <p style="color:var(--muted);margin:0;">Welcome, <span id="staffName">Sarah Mitchell</span> | Director</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-primary" onclick="showModal('createEvent')">
+            <i class="fas fa-plus"></i> New Event
+          </button>
+          <button class="btn btn-secondary">
+            <i class="fas fa-download"></i> Export Data
+          </button>
+        </div>
+      </div>
+
+      <!-- Statistics Grid -->
+      <div class="grid">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+          <div class="stat-label">Total Alumni</div>
+          <div class="stat-value">12,847</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+          <div class="stat-label">Profile Updates</div>
+          <div class="stat-value">3,215</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+          <div class="stat-label">Events Held</div>
+          <div class="stat-value">42</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-handshake"></i></div>
+          <div class="stat-label">Active Participation</div>
+          <div class="stat-value">89%</div>
+        </div>
+      </div>
+
+      <!-- Recent Alumni Updates -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <i class="fas fa-user-check"></i> Recent Profile Updates
+          </h2>
+          <button class="btn btn-secondary" onclick="navigateTo('alumni')" style="margin:0;">
+            <i class="fas fa-arrow-right"></i> View All
+          </button>
+        </div>
+        <div class="card-content">
+          <ul class="alumni-list">
+            <li class="alumni-item">
+              <div class="alumni-info">
+                <p class="alumni-name">Michael Chen</p>
+                <p class="alumni-details">Class of 2010 • Senior Engineer at Google • San Francisco</p>
+              </div>
+              <div class="alumni-actions">
+                <button onclick="viewAlumni('chen')">View</button>
+                <button onclick="verifyAlumni('chen')">Verify</button>
+              </div>
+            </li>
+            <li class="alumni-item">
+              <div class="alumni-info">
+                <p class="alumni-name">Jessica Rodriguez</p>
+                <p class="alumni-details">Class of 2015 • Product Manager at Meta • New York</p>
+              </div>
+              <div class="alumni-actions">
+                <button onclick="viewAlumni('rodriguez')">View</button>
+                <button onclick="verifyAlumni('rodriguez')">Verify</button>
+              </div>
+            </li>
+            <li class="alumni-item">
+              <div class="alumni-info">
+                <p class="alumni-name">David Thompson</p>
+                <p class="alumni-details">Class of 2012 • Founder at StartupCo • Austin</p>
+              </div>
+              <div class="alumni-actions">
+                <button onclick="viewAlumni('thompson')">View</button>
+                <button onclick="verifyAlumni('thompson')">Verify</button>
+              </div>
+            </li>
+            <li class="alumni-item">
+              <div class="alumni-info">
+                <p class="alumni-name">Emily Watson</p>
+                <p class="alumni-details">Class of 2018 • Healthcare Consultant • Boston</p>
+              </div>
+              <div class="alumni-actions">
+                <button onclick="viewAlumni('watson')">View</button>
+                <button onclick="verifyAlumni('watson')">Verify</button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Upcoming Events -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <i class="fas fa-calendar-alt"></i> Upcoming Networking Events
+          </h2>
+          <button class="btn btn-primary" onclick="showModal('createEvent')" style="margin:0;">
+            <i class="fas fa-plus"></i> Create Event
+          </button>
+        </div>
+        <div class="card-content">
+          <ul class="event-list">
+            <li class="event-item">
+              <p class="event-title">Alumni Spring Networking Mixer</p>
+              <p class="event-meta"><i class="fas fa-calendar"></i> April 15, 2024 • 6:00 PM - 8:30 PM</p>
+              <p class="event-meta"><i class="fas fa-map-marker"></i> Silicon Valley Convention Center</p>
+              <p class="event-meta"><i class="fas fa-users"></i> 245 RSVPs</p>
+              <span class="event-status status-upcoming">Upcoming</span>
+            </li>
+            <li class="event-item">
+              <p class="event-title">Tech Industry Panel Discussion</p>
+              <p class="event-meta"><i class="fas fa-calendar"></i> May 3, 2024 • 5:30 PM - 7:00 PM</p>
+              <p class="event-meta"><i class="fas fa-video"></i> Virtual Event</p>
+              <p class="event-meta"><i class="fas fa-users"></i> 156 RSVPs</p>
+              <span class="event-status status-upcoming">Upcoming</span>
+            </li>
+            <li class="event-item">
+              <p class="event-title">Annual Alumni Reunion Dinner</p>
+              <p class="event-meta"><i class="fas fa-calendar"></i> June 22, 2024 • 7:00 PM</p>
+              <p class="event-meta"><i class="fas fa-map-marker"></i> University Campus</p>
+              <p class="event-meta"><i class="fas fa-users"></i> 892 RSVPs</p>
+              <span class="event-status status-upcoming">Upcoming</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- System Alerts & Tasks -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <i class="fas fa-tasks"></i> Administrative Tasks
+          </h2>
+        </div>
+        <div class="card-content">
+          <div style="display:flex;gap:1rem;padding:1rem;background:var(--glass);border-radius:8px;margin-bottom:1rem;">
+            <div style="color:var(--warn);font-size:1.3rem;"><i class="fas fa-exclamation-circle"></i></div>
+            <div>
+              <p style="margin:0;font-weight:600;">Profile Verification Pending</p>
+              <p style="color:var(--muted);margin:.25rem 0 0;font-size:.9rem;">24 alumnus profiles awaiting verification</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;padding:1rem;background:var(--glass);border-radius:8px;margin-bottom:1rem;">
+            <div style="color:var(--accent);font-size:1.3rem;"><i class="fas fa-envelope"></i></div>
+            <div>
+              <p style="margin:0;font-weight:600;">Event Invitations to Send</p>
+              <p style="color:var(--muted);margin:.25rem 0 0;font-size:.9rem;">Send April mixer invitations to 1,200+ alumni</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;padding:1rem;background:var(--glass);border-radius:8px;">
+            <div style="color:var(--success);font-size:1.3rem;"><i class="fas fa-database"></i></div>
+            <div>
+              <p style="margin:0;font-weight:600;">Database Backup Scheduled</p>
+              <p style="color:var(--muted);margin:.25rem 0 0;font-size:.9rem;">Next backup: April 10, 2024 at 2:00 AM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create Event Modal -->
+  <div class="modal" id="createEventModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Create New Event</h2>
+        <button class="modal-close" onclick="closeModal('createEvent')">&times;</button>
+      </div>
+      <form onsubmit="handleCreateEvent(event)">
+        <div class="form-group">
+          <label for="eventName">Event Name</label>
+          <input type="text" id="eventName" placeholder="e.g., Summer Reunion Picnic" required>
+        </div>
+        <div class="form-group">
+          <label for="eventDate">Date & Time</label>
+          <input type="datetime-local" id="eventDate" required>
+        </div>
+        <div class="form-group">
+          <label for="eventLocation">Location</label>
+          <input type="text" id="eventLocation" placeholder="e.g., University Campus" required>
+        </div>
+        <div class="form-group">
+          <label for="eventDescription">Description</label>
+          <textarea id="eventDescription" placeholder="Event details and agenda" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Create Event</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+
+    function setTheme(theme) {
+      if (theme === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+        localStorage.theme = 'dark';
+      } else {
+        root.removeAttribute('data-theme');
+        localStorage.theme = 'light';
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = root.hasAttribute('data-theme');
+      setTheme(isDark ? 'light' : 'dark');
+    }
+
+    if (localStorage.theme === 'dark') {
+      setTheme('dark');
+    }
+
+    function checkAuth() {
+      if (!localStorage.getItem('alumniOfficeLoggedIn')) {
+        window.location.href = 'alumni-office-login.html';
+        return false;
+      }
+      const name = localStorage.getItem('alumniOfficeStaffName') || 'Staff Member';
+      document.getElementById('staffName').textContent = name;
+      return true;
+    }
+
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        localStorage.removeItem('alumniOfficeLoggedIn');
+        localStorage.removeItem('alumniOfficeStaff');
+        localStorage.removeItem('alumniOfficeStaffName');
+        window.location.href = 'alumni-office-login.html';
+      }
+    }
+
+    function showModal(type) {
+      if (type === 'createEvent') {
+        document.getElementById('createEventModal').classList.add('show');
+      }
+    }
+
+    function closeModal(type) {
+      if (type === 'createEvent') {
+        document.getElementById('createEventModal').classList.remove('show');
+      }
+    }
+
+    function handleCreateEvent(e) {
+      e.preventDefault();
+      const name = document.getElementById('eventName').value;
+      alert(`Event "${name}" created successfully! Invitations can now be sent.`);
+      closeModal('createEvent');
+      document.querySelector('form').reset();
+    }
+
+    function viewAlumni(alumniId) {
+      alert(`Viewing profile for ${alumniId}. This would open detailed alumni profile.`);
+    }
+
+    function verifyAlumni(alumniId) {
+      alert(`Verifying profile for ${alumniId}. Employment details have been verified.`);
+    }
+
+    function navigateTo(section) {
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+      event.target.closest('.nav-link').classList.add('active');
+
+      switch(section) {
+        case 'alumni':
+          alert('Navigate to Alumni Records section to view and manage all profiles');
+          break;
+        case 'events':
+          alert('Navigate to Events section to manage all networking events');
+          break;
+        case 'analytics':
+          alert('Navigate to Analytics to view graduation outcomes and employment statistics');
+          break;
+        case 'reports':
+          alert('Navigate to Reports to generate and download alumni data reports');
+          break;
+      }
+    }
+
+    if (!checkAuth()) {
+      throw new Error('Not authenticated');
+    }
+  </script>
+</body>
+</html>
